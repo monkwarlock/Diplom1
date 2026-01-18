@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="ru"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>EnvConfig.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">praktikum</a> &gt; <a href="index.source.html" class="el_package">praktikum.util</a> &gt; <span class="el_source">EnvConfig.java</span></div><h1>EnvConfig.java</h1><pre class="source lang-java linenums">package praktikum.util;
+
+import praktikum.Bun;
+import praktikum.Ingredient;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
+import static praktikum.IngredientType.FILLING;
+import static praktikum.IngredientType.SAUCE;
+
+public class EnvConfig {
+    private final Bun bun;
+    private final List&lt;Ingredient&gt; ingredients;
+    private final float expectedPrice;
+    private final String expectedReceipt;
+
+    public Bun getBun() {
+<span class="fc" id="L20">        return bun;</span>
+    }
+    public List&lt;Ingredient&gt; getIngredients() {
+<span class="fc" id="L23">        return ingredients;</span>
+    }
+    public float getExpectedPrice() {
+<span class="fc" id="L26">        return expectedPrice;</span>
+    }
+    public String getExpectedReceipt() {
+<span class="fc" id="L29">        return expectedReceipt;</span>
+    }
+
+<span class="fc" id="L32">    public EnvConfig(Bun bun, List&lt;Ingredient&gt; ingredients, float expectedPrice, String expectedReceipt) {</span>
+<span class="fc" id="L33">        this.bun = bun;</span>
+<span class="fc" id="L34">        this.ingredients = ingredients;</span>
+<span class="fc" id="L35">        this.expectedPrice = expectedPrice;</span>
+<span class="fc" id="L36">        this.expectedReceipt = expectedReceipt;</span>
+<span class="fc" id="L37">    }</span>
+
+<span class="fc" id="L39">    private static final List&lt;EnvConfig&gt; testData = Arrays.asList(</span>
+            new EnvConfig(new Bun(&quot;Пшеничная&quot;, 50), new ArrayList&lt;&gt;(), 100,
+                    &quot;(==== Пшеничная ====)\n&quot; +
+                            &quot;(==== Пшеничная ====)\n&quot; +
+                            &quot;\nPrice: 100,000000\n&quot;),
+            new EnvConfig(new Bun(&quot;Пшеничная&quot;, 50),
+<span class="fc" id="L45">                    List.of(new Ingredient(FILLING, &quot;Котлета&quot;, 70)), 170,</span>
+                    &quot;(==== Пшеничная ====)\n&quot; +
+                            &quot;= filling Котлета =\n&quot; +
+                            &quot;(==== Пшеничная ====)\n&quot; +
+                            &quot;\nPrice: 170,000000\n&quot;),
+            new EnvConfig(new Bun(&quot;Пшеничная&quot;, 50),
+<span class="fc" id="L51">                    List.of(new Ingredient(SAUCE, &quot;Кетчунез&quot;, 35)), 135,</span>
+                    &quot;(==== Пшеничная ====)\n&quot; +
+                            &quot;= sauce Кетчунез =\n&quot; +
+                            &quot;(==== Пшеничная ====)\n&quot; +
+                            &quot;\nPrice: 135,000000\n&quot;),
+            new EnvConfig(new Bun(&quot;Пшеничная&quot;, 50),
+<span class="fc" id="L57">                    List.of(new Ingredient(FILLING, &quot;Котлета&quot;, 70),</span>
+                            new Ingredient(SAUCE, &quot;Кетчунез&quot;, 35)), 205,
+                    &quot;(==== Пшеничная ====)\n&quot; +
+                            &quot;= filling Котлета =\n&quot; +
+                            &quot;= sauce Кетчунез =\n&quot; +
+                            &quot;(==== Пшеничная ====)\n&quot; +
+                            &quot;\nPrice: 205,000000\n&quot;),
+            new EnvConfig(new Bun(&quot;Пшеничная&quot;, 0),
+<span class="fc" id="L65">                    List.of(new Ingredient(FILLING, &quot;Котлета&quot;, 70),</span>
+                    new Ingredient(FILLING, &quot;Сыр&quot;, 55),
+                    new Ingredient(SAUCE, &quot;Кетчунез&quot;, 35)), 160,
+                    &quot;(==== Пшеничная ====)\n&quot; +
+                            &quot;= filling Котлета =\n&quot; +
+                            &quot;= filling Сыр =\n&quot; +
+                            &quot;= sauce Кетчунез =\n&quot; +
+                            &quot;(==== Пшеничная ====)\n&quot; +
+                            &quot;\nPrice: 160,000000\n&quot;)
+    );
+
+    public static List&lt;EnvConfig&gt; getTestData() {
+<span class="fc" id="L77">        return testData;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.7.202105040129</span></div></body></html>
