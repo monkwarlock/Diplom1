@@ -44,10 +44,15 @@ public class BurgerTests {
     }
 
     @Test
+    public void testWhenCallingTheMoveIngredientTriggeredRemove() {
+        burger.moveIngredient(2, 8);
+        verify(mockIngredients, times(1)).remove(2);
+    }
+
+    @Test
     public void testMoveIngredientCheckingTheMethodOperation() {
         when(mockIngredients.remove(2)).thenReturn(mockIngredient);
         burger.moveIngredient(2, 8);
-        verify(mockIngredients, times(1)).remove(2);
         verify(mockIngredients, times(1)).add(8, mockIngredient);
     }
 }
